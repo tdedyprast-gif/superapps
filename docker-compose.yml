@@ -1,0 +1,33 @@
+services:
+  # 1. Backend Service (Go)
+  backend:
+    build:
+      context: ./backend-go
+    container_name: go_backend_container
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=my_postgres_container # Resolves to the database container name in the shared network
+      - DB_PORT=5432
+      - DB_USER=skpi_admin
+      - DB_PASSWORD=w:J1@5"9
+      - DB_NAME=db_skpi
+    networks:
+      - app-network
+
+  # 2. Frontend Service (Node.js)
+  frontend:
+    build:
+      context: ./frontend-nestjs
+    container_name: node_frontend_container
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
+    name: go-nestjs-app-network

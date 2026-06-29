@@ -1,0 +1,22 @@
+services:
+  postgres_db:
+    image: postgres:18-alpine
+    container_name: my_postgres_container
+    environment:
+      POSTGRES_USER: skpi_admin
+      POSTGRES_PASSWORD: w:J1@5"9
+      POSTGRES_DB: db_skpi
+    ports:
+      - "5432:5432" # Exposed for local tool connections (DBeaver, etc.)
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    name: go-nestjs-app-network
+    driver: bridge
